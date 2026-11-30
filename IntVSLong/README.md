@@ -19,4 +19,4 @@ All project files are in the `IntVSLong` folder.
 For each workload (1,000, 2,000, 4,000, 8,000 and 16,000 passes) and each of 5 repetitions it times the loop `acc = acc*31 + a[i]` over 1,000,000 elements, once with `int` and once with `long` (the run order alternates between repetitions). A 50-pass warm-up is discarded. The results are printed so the compiler cannot remove the loops, and cross-checked: the low 32 bits of the `long` result must equal the `int` result, otherwise the program stops.
 
 ## Limitations
-One machine, one runtime, one operation mix. `int[]` is 4 MB and `long[]` is 8 MB, so memory footprint differs between the two conditions. A second run with a different random seed was planned but could not be completed (see the paper, Section 4.2); all reported data come from one run with seed 12345.
+One machine, one runtime, one operation mix. `int[]` is 4 MB and `long[]` is 8 MB, so memory footprint differs between the two conditions. A planned sensitivity check, repeating the largest workload (16,000 passes) with a different random array, could not be completed (see the paper, Section 4.2); all reported data come from one run with seed 12345
